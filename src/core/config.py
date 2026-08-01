@@ -1,23 +1,12 @@
-import os
+from pydantic_settings import BaseSettings
 
-import psycopg
-from dotenv import load_dotenv
-from psycopg_pool import ConnectionPool
 
-load_dotenv()
-DATABASE_URL = os.environ["DATABAS_URL"]
+class Settings(BaseSettings):
+    database_url: str
+    min_connection_pool_size: int = 2
+    max_connection_pool_size: int = 10
 
-pool = ConnectionPool(conninfo=DATABASE_URL)
+    class Config:
+        env_file = "../.env"
 
-def create_table():
-    with pool.connection() as conn, conn.cursor() as cur:
-        cur.execute("""
-                CREATE TABLE IF NOT EXISTS users(
-                    id PRIMARY KEY,
-                    name VARCHAR(50) NOT NULL,
-                    email VARCHAR(255) NOT NULL
-                )
-                """)
-    
-    print("Users table created!")
-    
+settings = Settings()  # pyright: ignore[reportCallIssue]

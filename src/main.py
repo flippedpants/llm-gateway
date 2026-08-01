@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from src.core.config import create_table
+from db.connection import connect_to_database
 
 app = FastAPI()
 print("Server running on port - 8000")
@@ -16,7 +16,7 @@ async def check_root():
 
 def main():
     print("Hello from llm-gateway!")
-    create_table()
+    connect_to_database()
 
 if __name__ == "__main__":
     main()
