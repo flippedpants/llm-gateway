@@ -6,6 +6,8 @@ class Settings(BaseSettings):
     min_connection_pool_size: int = 2
     max_connection_pool_size: int = 10
 
+    log_level: str
+
     class Config:
         env_file = "../.env"
 
