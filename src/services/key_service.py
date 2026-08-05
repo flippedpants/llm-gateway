@@ -16,6 +16,6 @@ def hash_key(raw_key: str) -> str:
     digest = hashes.Hash(hashes.SHA256())
     digest.update(raw_api_key_bytes)
 
-    api_key_hash = f"{digest.finalize()}"
+    api_key_hash = digest.finalize().hex()
 
     return api_key_hash

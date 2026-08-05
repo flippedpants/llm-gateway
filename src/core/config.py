@@ -8,6 +8,8 @@ class Settings(BaseSettings):
 
     log_level: str
 
+    gemini_api_key: str
+
     class Config:
         env_file = "../.env"
 

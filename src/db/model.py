@@ -8,9 +8,10 @@ def create_table():
     with connect_to_database() as conn, conn.cursor() as cur:
         cur.execute("""
             CREATE TABLE IF NOT EXISTS users(
-                id INT PRIMARY KEY,
-                name VARCHAR(50) NOT NULL,
-                email VARCHAR(255)NOT NULL UNIQUE
+                id UUID PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT UNIQUE,
+                password TEXT NOT NULL
             )
             """)
 
@@ -20,10 +21,9 @@ def create_table():
         cur.execute("""
             CREATE TABLE IF NOT EXISTS api_keys(
                 id SERIAL PRIMARY KEY,
-                user_id INT REFERENCES users(id),
+                user_id UUID REFERENCES users(id),
                 key_hash TEXT NOT NULL UNIQUE,
-                created_at DATE,
-                last_used DATE
+                created_at TIMESTAMPTZ
             )
             """)
 

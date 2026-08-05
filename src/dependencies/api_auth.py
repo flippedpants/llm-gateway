@@ -1,8 +1,12 @@
+import logging
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import APIKeyHeader
 
-from src.db.connection import connect_to_database
-from src.services.keyService import hash_key
+from db.connection import connect_to_database
+from services.key_service import hash_key
+
+logger = logging.getLogger(__name__)
 
 api_key_header = APIKeyHeader(name="X-API-Key")
 
@@ -17,12 +21,13 @@ async def get_user(api_key: str = Depends(api_key_header)):
 
         result = cur.fetchone()
 
-    user_id = result[0]  # pyright: ignore[reportOptionalSubscript]
-
-    if not user_id:
+    if not result:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid API key",
         )
-    
+
+    user_id = result[0]  # pyright: ignore[reportOptionalSubscript]
+
+    logger.info("User authenticated!")
     return user_id
